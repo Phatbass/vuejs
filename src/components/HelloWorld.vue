@@ -2,25 +2,48 @@
 defineProps<{
   msg: string
 }>()
+
+import { websitesItems } from '../data/websitesItems';
+import { colors } from '../data/colors';
+import { ref } from 'vue';
+
+const showWebsitesLinks = ref(false);
+const color = colors[Math.floor(Math.random() * colors.length)];
 </script>
 
 <template>
   <div class="greetings">
-    <h1 class="green">{{ msg }}</h1>
-    <h3>
-      You’ve successfully created a project with
-      <a href="https://vite.dev/" target="_blank" rel="noopener">Vite</a> +
-      <a href="https://vuejs.org/" target="_blank" rel="noopener">Vue 3</a>. What's next?
-    </h3>
+    <h1>{{ msg }}</h1>
+    <div v-if="websitesItems.length > 0">
+      <p class="websites-links-toggle">
+        <span v-on:click="showWebsitesLinks = !showWebsitesLinks">
+          {{ showWebsitesLinks ? 'Hide website links' : 'Show website links' }}
+        </span>
+      </p>
+      <ul v-show="showWebsitesLinks">
+        <li v-for="websitesItem in websitesItems" v-bind:key="websitesItem">
+          <span v-html="websitesItem"></span>
+        </li>
+      </ul>
+    </div>
   </div>
 </template>
 
 <style scoped>
+.websites-links-toggle {
+  margin-bottom: 25px;
+}
+
+.websites-links-toggle span {
+  cursor: pointer;
+}
+
 h1 {
   font-weight: 500;
   font-size: 2.6rem;
   position: relative;
   top: -10px;
+  color: v-bind(color);
 }
 
 h3 {
