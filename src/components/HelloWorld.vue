@@ -21,8 +21,8 @@ const color = colors[Math.floor(Math.random() * colors.length)];
         </span>
       </p>
       <ul v-show="showWebsitesLinks">
-        <li v-for="websitesItem in websitesItems" v-bind:key="websitesItem">
-          <span v-html="websitesItem"></span>
+        <li v-for="websitesItem in websitesItems" v-bind:key="websitesItem.id">
+          <span v-html="websitesItem.html"></span>
         </li>
       </ul>
     </div>
