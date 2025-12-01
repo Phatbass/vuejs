@@ -11,6 +11,6 @@ const discount = 10
     :title="productItem.title"
     :category="productItem.category"
     :price="productItem.price"
-    :discount=discount
+    :discount="discount"
   />
 </template>
