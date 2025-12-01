@@ -72,7 +72,7 @@ const getProductItems = computed(() => {
         :title="productItem.title"
         :category="productItem.category"
         :price="productItem.price"
-        :discount=props.discount
+        :discount="props.discount"
       />
     </div>
   </div>

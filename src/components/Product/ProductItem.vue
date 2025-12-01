@@ -73,3 +73,21 @@ const getDiscountSum = computed(() => {
     </div>
   </div>
 </template>
+
+<style scoped>
+.product-item {
+  margin-bottom: 15px;
+  padding: 15px;
+  border: 1px #ebebeb solid;
+  border-radius: 15px;
+}
+
+.product-item__counter span {
+  padding: 5px;
+}
+
+.product-item__sum {
+  margin-top: 5px;
+  font-weight: bold;
+}
+</style>
