@@ -1,4 +1,4 @@
-export interface ProductItem {
+export interface ProductItemInterfaces {
     id: number;
     title: string;
     price: number;

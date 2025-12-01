@@ -31,11 +31,11 @@ onMounted(() => {
   }
 })
 
-const increment = () => {
+const incrementHandler = () => {
   count.value++
 }
 
-const decrement = () => {
+const decrementHandler = () => {
   if (count.value === 0) {
     return
   }
@@ -54,16 +54,22 @@ const getDiscountSum = computed(() => {
 </script>
 
 <template>
-  <div class="product-item">
-    <h4>{{ title }}</h4>
-    <p>{{ category }}</p>
-    <p>{{ price }}</p>
-    <div class="product-item__counter">
-      <button @click="decrement">-</button>
-      <span>{{ count }}</span>
-      <button @click="increment">+</button>
+  <div class="cell">
+    <div class="card">
+      <div class="card-content">
+        <div class="content">
+          <h4>{{ title }}</h4>
+          <p>{{ category }}</p>
+          <p>Price: {{ price }}</p>
+          <div class="product-item__counter">
+            <button @click="decrementHandler">-</button>
+            <span>{{ count }}</span>
+            <button @click="incrementHandler">+</button>
+          </div>
+          <p class="product-item__sum">Sum: {{ getSum }}</p>
+          <p v-if="showDiscountSum" class="product-item__sum">Discount sum: {{ getDiscountSum }}</p>
+        </div>
+      </div>
     </div>
-    <p class="product-item__sum">Sum: {{ getSum }}</p>
-    <p v-if="showDiscountSum" class="product-item__sum">Discount sum: {{ getDiscountSum }}</p>
   </div>
 </template>
