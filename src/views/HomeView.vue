@@ -1,19 +1,11 @@
 <script setup lang="ts">
-import {ref} from 'vue';
-import ProductList from "@/components/Product/ProductList.vue";
+import CatalogComponent from "@/components/CatalogComponent.vue";
 
-const showProducts = ref(false);
-const showProductsHandler = () => {
-  showProducts.value = !showProducts.value
-}
+const discount = 10
 </script>
 
 <template>
-  <main>
-    <h2>Products</h2>
-    <button @click="showProductsHandler">{{ showProducts ? 'Hide' : 'Show' }} products</button>
-    <div v-if="showProducts">
-      <ProductList/>
-    </div>
-  </main>
+  <CatalogComponent
+    :discount="discount"
+  />
 </template>
