@@ -115,7 +115,6 @@ const addProductToCart = (data: ProductCartInterfaces) => {
   if (!existing) {
     cartProducts.value.push(data)
   } else {
-    // Replace the existing product in cart with the new data
     Object.assign(existing, data)
   }
 
