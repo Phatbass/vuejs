@@ -1,65 +1,22 @@
 <script setup lang="ts">
+import {type PropType} from 'vue';
 import type {ProductItemInterfaces} from '@/interfaces/productItemInterfaces';
+import type {ProductCartInterfaces} from '@/interfaces/productCartInterfaces';
 import ProductItem from './ProductItem.vue';
-import {ref, onMounted, computed} from 'vue'
-import axios from 'axios'
-
-const productItems = ref<ProductItemInterfaces[]>([])
 
 const props = defineProps({
-  filterTitle: {
-    type: String,
-    required: false,
-    default: ''
+  productItems: {
+    type: Array as PropType<ProductItemInterfaces[]>,
+    required: true,
   },
-  filterPriceFrom: {
-    type: Number,
-    required: false,
-    default: 0
-  },
-  filterPriceTo: {
-    type: Number,
-    required: false,
-    default: 0
+  addProductToCart: {
+    type: Function as PropType<(data: ProductCartInterfaces) => void>,
+    required: true,
   },
   discount: {
     type: Number,
     default: 0
   }
-})
-
-onMounted(async () => {
-  try {
-    const response = await axios.get('https://fakestoreapi.com/products')
-
-    productItems.value = [...response.data]
-  } catch (error) {
-    console.error('Failed to fetch products:', error)
-  }
-})
-
-const getProductItems = computed(() => {
-  let filtered = productItems.value
-
-  // Filter by title
-  const searchTerm = props.filterTitle?.toLowerCase().trim()
-  if (searchTerm) {
-    filtered = filtered.filter((item) =>
-      item.title.toLowerCase().includes(searchTerm)
-    )
-  }
-
-  // Filter by price from
-  if (props.filterPriceFrom > 0) {
-    filtered = filtered.filter((item) => item.price >= props.filterPriceFrom)
-  }
-
-  // Filter by price to
-  if (props.filterPriceTo > 0) {
-    filtered = filtered.filter((item) => item.price <= props.filterPriceTo)
-  }
-
-  return filtered
 })
 </script>
 
@@ -67,12 +24,14 @@ const getProductItems = computed(() => {
   <div class="fixed-grid has-4-cols">
     <div class="grid">
       <ProductItem
-        v-for="productItem in getProductItems"
+        v-for="productItem in props.productItems"
         :key="productItem.id"
+        :id="productItem.id"
         :title="productItem.title"
         :category="productItem.category"
         :price="productItem.price"
         :discount="props.discount"
+        @add-product-to-cart="props.addProductToCart"
       />
     </div>
   </div>

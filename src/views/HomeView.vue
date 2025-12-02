@@ -1,7 +1,11 @@
 <script setup lang="ts">
-import Catalog from "@/components/Catalog.vue";
+import CatalogComponent from "@/components/CatalogComponent.vue";
+
+const discount = 10
 </script>
 
 <template>
-  <Catalog/>
+  <CatalogComponent
+    :discount="discount"
+  />
 </template>

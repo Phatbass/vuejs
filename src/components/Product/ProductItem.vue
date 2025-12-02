@@ -1,8 +1,12 @@
 <script setup lang="ts">
-import {computed, onMounted, ref} from 'vue';
-import './ProductItem.css';
+import {computed, watch, onMounted, ref} from 'vue';
+import type {ProductCartInterfaces} from "@/interfaces/productCartInterfaces.ts";
 
 const props = defineProps({
+  id: {
+    type: Number,
+    required: true
+  },
   title: {
     type: String,
     required: true
@@ -31,6 +35,10 @@ onMounted(() => {
   }
 })
 
+const emit = defineEmits<{
+  addProductToCart: [data: ProductCartInterfaces]
+}>()
+
 const incrementHandler = () => {
   count.value++
 }
@@ -50,6 +58,23 @@ const getSum = computed(() => {
 const getDiscountSum = computed(() => {
   const discountMultiplier = 1 - props.discount / 100
   return (props.price * count.value * discountMultiplier).toFixed(2)
+})
+
+const addProductToCartHandler = watch(count, () => {
+  const sum = props.discount > 0
+    ? parseFloat(getDiscountSum.value)
+    : parseFloat(getSum.value)
+
+  emit('addProductToCart', {
+    id: props.id,
+    price: props.price,
+    count: count.value,
+    sum: sum
+  })
+})
+
+defineExpose({
+  addProductToCartHandler
 })
 </script>
 
@@ -75,13 +100,6 @@ const getDiscountSum = computed(() => {
 </template>
 
 <style scoped>
-.product-item {
-  margin-bottom: 15px;
-  padding: 15px;
-  border: 1px #ebebeb solid;
-  border-radius: 15px;
-}
-
 .product-item__counter span {
   padding: 5px;
 }
