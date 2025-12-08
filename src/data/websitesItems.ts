@@ -1,7 +1,4 @@
-export interface WebsiteItem {
-    id: number;
-    html: string;
-}
+import type { WebsiteItem } from '../interfaces/websitesItem';
 
 export const websitesItems: WebsiteItem[] = [
     {
