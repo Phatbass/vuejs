@@ -1,6 +1,12 @@
 <script setup lang="ts">
 import {computed, watch, onMounted, ref} from 'vue';
-import type {ProductCartInterfaces} from "@/interfaces/productCartInterfaces.ts";
+import {
+  addProductToCart,
+  checkAndReturnCountIfProductExistsInCart,
+  getDiscountSum as calculateDiscountSum,
+  getSum as calculateSum
+} from '@/services/cartService';
+import {getProductImageUrl} from "@/services/productService.ts";
 
 const props = defineProps({
   id: {
@@ -8,6 +14,10 @@ const props = defineProps({
     required: true
   },
   title: {
+    type: String,
+    required: true
+  },
+  image: {
     type: String,
     required: true
   },
@@ -23,7 +33,7 @@ const props = defineProps({
   discount: {
     type: Number,
     default: 0
-  }
+  },
 })
 
 const count = ref(0)
@@ -33,11 +43,12 @@ onMounted(() => {
   if (props.discount > 0) {
     showDiscountSum.value = true
   }
-})
 
-const emit = defineEmits<{
-  addProductToCart: [data: ProductCartInterfaces]
-}>()
+  const cartItemCount = checkAndReturnCountIfProductExistsInCart(props.id)
+  if (cartItemCount) {
+    count.value = cartItemCount
+  }
+})
 
 const incrementHandler = () => {
   count.value++
@@ -52,25 +63,15 @@ const decrementHandler = () => {
 }
 
 const getSum = computed(() => {
-  return (props.price * count.value).toFixed(2)
+  return calculateSum(props.price, count.value).toFixed(2)
 })
 
 const getDiscountSum = computed(() => {
-  const discountMultiplier = 1 - props.discount / 100
-  return (props.price * count.value * discountMultiplier).toFixed(2)
+  return calculateDiscountSum(props.price, count.value, props.discount).toFixed(2)
 })
 
 const addProductToCartHandler = watch(count, () => {
-  const sum = props.discount > 0
-    ? parseFloat(getDiscountSum.value)
-    : parseFloat(getSum.value)
-
-  emit('addProductToCart', {
-    id: props.id,
-    price: props.price,
-    count: count.value,
-    sum: sum
-  })
+  addProductToCart(props.id, props.price, count.value, props.discount)
 })
 
 defineExpose({
@@ -83,29 +84,29 @@ defineExpose({
     <div class="card">
       <div class="card-content">
         <div class="content">
+          <div class="media">
+            <div class="media-left">
+              <figure class="image is-64x64 is-1by1">
+                <img :src="getProductImageUrl(image)" :alt="title" loading="lazy"/>
+              </figure>
+            </div>
+          </div>
           <h4>{{ title }}</h4>
           <p>{{ category }}</p>
           <p>Price: {{ price }}</p>
+          <p>Discount: {{ discount }}</p>
           <div class="product-item__counter">
-            <button @click="decrementHandler">-</button>
+            <button @click="decrementHandler" class="button is-small">-</button>
             <span>{{ count }}</span>
-            <button @click="incrementHandler">+</button>
+            <button @click="incrementHandler" class="button is-small">+</button>
           </div>
           <p class="product-item__sum">Sum: {{ getSum }}</p>
           <p v-if="showDiscountSum" class="product-item__sum">Discount sum: {{ getDiscountSum }}</p>
+          <p>
+            <RouterLink :to="`/product/${id}`">Show more</RouterLink>
+          </p>
         </div>
       </div>
     </div>
   </div>
 </template>
-
-<style scoped>
-.product-item__counter span {
-  padding: 5px;
-}
-
-.product-item__sum {
-  margin-top: 5px;
-  font-weight: bold;
-}
-</style>

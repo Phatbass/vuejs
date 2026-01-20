@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import {ref, type PropType} from 'vue'
+import {ref, type PropType, onMounted} from 'vue'
 import {useVuelidate} from '@vuelidate/core'
 import {required, email} from '@vuelidate/validators'
 import axios from 'axios'
 import type {ProductCartInterfaces} from '@/interfaces/productCartInterfaces'
+import {useUserStore} from '@/stores/userStore'
 
 const props = defineProps({
   cartProducts: {
@@ -12,8 +13,10 @@ const props = defineProps({
   }
 })
 
+const userStore = useUserStore()
 const countries = ['Russia', 'Belarus', 'Kazakhstan']
 
+// Cart form
 const username = ref('')
 const emailValue = ref('')
 const country = ref(countries[0])
@@ -21,6 +24,13 @@ const termsAccepted = ref(false)
 const isSubmitting = ref(false)
 const submitError = ref('')
 const submitSuccess = ref(false)
+
+onMounted(() => {
+  userStore.loadFromStorage()
+  if (userStore.isAuthenticated()) {
+    username.value = userStore.getUsername() || ''
+  }
+})
 
 const mustBeAccepted = (value: boolean) => value
 

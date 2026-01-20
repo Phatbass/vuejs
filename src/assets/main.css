@@ -1,1 +1,11 @@
 @import '../../node_modules/bulma/css/bulma.css';
+
+.product-item__counter span {
+    padding: 0 10px;
+    line-height: 30px;
+}
+
+.product-item__sum {
+    margin-top: 15px;
+    font-weight: bold;
+}

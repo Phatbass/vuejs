@@ -1,16 +1,11 @@
 <script setup lang="ts">
 import {type PropType} from 'vue';
 import type {ProductItemInterfaces} from '@/interfaces/productItemInterfaces';
-import type {ProductCartInterfaces} from '@/interfaces/productCartInterfaces';
-import ProductItem from './ProductItem.vue';
+import ProductListItem from "@/components/Product/ProductListItemComponent.vue";
 
 const props = defineProps({
   productItems: {
     type: Array as PropType<ProductItemInterfaces[]>,
-    required: true,
-  },
-  addProductToCart: {
-    type: Function as PropType<(data: ProductCartInterfaces) => void>,
     required: true,
   },
   discount: {
@@ -23,15 +18,15 @@ const props = defineProps({
 <template>
   <div class="fixed-grid has-4-cols">
     <div class="grid">
-      <ProductItem
+      <ProductListItem
         v-for="productItem in props.productItems"
         :key="productItem.id"
         :id="productItem.id"
         :title="productItem.title"
+        :image="productItem.image"
         :category="productItem.category"
         :price="productItem.price"
         :discount="props.discount"
-        @add-product-to-cart="props.addProductToCart"
       />
     </div>
   </div>
