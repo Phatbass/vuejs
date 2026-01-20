@@ -1,36 +1,26 @@
 <script setup lang="ts">
 import {ref, onMounted, computed} from 'vue'
-import axios from 'axios'
 import type {ProductItemInterfaces} from '@/interfaces/productItemInterfaces'
-import type {ProductCartInterfaces} from '@/interfaces/productCartInterfaces'
-import ProductList from '@/components/Product/ProductList.vue'
-import CartForm from "@/components/Form/CartForm.vue"
+import ProductList from '@/components/Product/ProductListComponent.vue'
 import TextField from "@/components/Fields/TextField.vue"
 import AddProductForm from "@/components/Form/AddProductForm.vue"
+import {useProductStore} from '@/stores/productStore'
+import {loadProducts} from '@/services/productService'
+import {useUserStore} from "@/stores/userStore.ts";
 
-const productItems = ref<ProductItemInterfaces[]>([])
+const productStore = useProductStore()
+const userStore = useUserStore()
+
+const discount = userStore.getDiscount()
+
 const showModal = ref(false)
 const searchText = ref('')
 const priceFrom = ref('')
 const priceTo = ref('')
 const addProductFormRef = ref<InstanceType<typeof AddProductForm> | null>(null)
-const cartProducts = ref<ProductCartInterfaces[]>([])
-
-const props = defineProps({
-  discount: {
-    type: Number,
-    default: 0
-  }
-})
 
 onMounted(async () => {
-  try {
-    const response = await axios.get('https://fakestoreapi.com/products')
-
-    productItems.value = [...response.data]
-  } catch (error) {
-    console.error('Failed to fetch products:', error)
-  }
+  await loadProducts()
 })
 
 const priceFromNumber = computed(() => {
@@ -44,24 +34,24 @@ const priceToNumber = computed(() => {
 })
 
 const getProductItems = computed(() => {
-  let filtered = productItems.value
+  let filtered = productStore.productItems.value
 
   // Filter by title
   const searchTerm = searchText.value?.toLowerCase().trim()
   if (searchTerm) {
-    filtered = filtered.filter((item) =>
-      item.title.toLowerCase().includes(searchTerm)
+    filtered = filtered.filter((product) =>
+      product.title.toLowerCase().includes(searchTerm)
     )
   }
 
   // Filter by price from
   if (priceFromNumber.value > 0) {
-    filtered = filtered.filter((item) => item.price >= priceFromNumber.value)
+    filtered = filtered.filter((product) => product.price >= priceFromNumber.value)
   }
 
   // Filter by price to
   if (priceToNumber.value > 0) {
-    filtered = filtered.filter((item) => item.price <= priceToNumber.value)
+    filtered = filtered.filter((product) => product.price <= priceToNumber.value)
   }
 
   return filtered
@@ -84,8 +74,8 @@ const addProductHandler = () => {
 const addProductFormSubmitHandler = (data: ProductItemInterfaces) => {
   let id = 0;
 
-  if (productItems.value.length) {
-    productItems.value.forEach(productItem => {
+  if (productStore.productItems.value.length) {
+    productStore.productItems.value.forEach(productItem => {
       if (productItem.id > id) {
         id = productItem.id;
       }
@@ -94,7 +84,7 @@ const addProductFormSubmitHandler = (data: ProductItemInterfaces) => {
 
   id++;
 
-  productItems.value.push({
+  productStore.addProduct({
     id: id,
     title: data.title,
     price: data.price,
@@ -108,17 +98,6 @@ const addProductFormSubmitHandler = (data: ProductItemInterfaces) => {
 
 const addProductFormCancelHandler = () => {
   closeModalHandler()
-}
-
-const addProductToCart = (data: ProductCartInterfaces) => {
-  const existing = cartProducts.value.find((item) => item.id === data.id)
-  if (!existing) {
-    cartProducts.value.push(data)
-  } else {
-    Object.assign(existing, data)
-  }
-
-  cartProducts.value = cartProducts.value.filter((item) => item.count > 0)
 }
 </script>
 
@@ -187,12 +166,6 @@ const addProductToCart = (data: ProductCartInterfaces) => {
 
   <ProductList
     :product-items="getProductItems"
-    :add-product-to-cart="addProductToCart"
-    :discount="props.discount"
+    :discount="discount"
   />
-
-  <CartForm
-    :cart-products="cartProducts"
-  />
-
 </template>
