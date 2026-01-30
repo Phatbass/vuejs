@@ -9,9 +9,10 @@ import {loadProducts} from '@/services/productService'
 import {useUserStore} from "@/stores/userStore.ts";
 
 const productStore = useProductStore()
-const userStore = useUserStore()
+productStore.loadFromStorage()
 
-const discount = userStore.getDiscount()
+const userStore = useUserStore()
+const discount = userStore.getDiscount
 
 const showModal = ref(false)
 const searchText = ref('')
@@ -20,6 +21,8 @@ const priceTo = ref('')
 const addProductFormRef = ref<InstanceType<typeof AddProductForm> | null>(null)
 
 onMounted(async () => {
+  userStore.loadFromStorage()
+
   await loadProducts()
 })
 
@@ -34,7 +37,7 @@ const priceToNumber = computed(() => {
 })
 
 const getProductItems = computed(() => {
-  let filtered = productStore.productItems.value
+  let filtered = productStore.productItems
 
   // Filter by title
   const searchTerm = searchText.value?.toLowerCase().trim()
@@ -74,8 +77,8 @@ const addProductHandler = () => {
 const addProductFormSubmitHandler = (data: ProductItemInterfaces) => {
   let id = 0;
 
-  if (productStore.productItems.value.length) {
-    productStore.productItems.value.forEach(productItem => {
+  if (productStore.productItems.length) {
+    productStore.productItems.forEach(productItem => {
       if (productItem.id > id) {
         id = productItem.id;
       }

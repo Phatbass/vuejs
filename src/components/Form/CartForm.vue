@@ -27,8 +27,8 @@ const submitSuccess = ref(false)
 
 onMounted(() => {
   userStore.loadFromStorage()
-  if (userStore.isAuthenticated()) {
-    username.value = userStore.getUsername() || ''
+  if (userStore.isAuthenticated) {
+    username.value = userStore.getUsername || ''
   }
 })
 
