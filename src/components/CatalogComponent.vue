@@ -21,8 +21,6 @@ const priceTo = ref('')
 const addProductFormRef = ref<InstanceType<typeof AddProductForm> | null>(null)
 
 onMounted(async () => {
-  userStore.loadFromStorage()
-
   await loadProducts()
 })
 

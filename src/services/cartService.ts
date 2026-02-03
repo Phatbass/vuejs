@@ -35,10 +35,7 @@ export const getSum = (price: number, count: number): number => {
 export const checkAndReturnCountIfProductExistsInCart = (
     productId: number
 ): number => {
-  const cartStore = useCartStore()
-  cartStore.loadFromStorage();
-
-  const cartItem = cartStore.cartProducts.find(item => item.id === productId)
+  const cartItem = useCartStore().cartProducts.find(item => item.id === productId)
 
   if (cartItem) {
     return cartItem.count

@@ -7,7 +7,6 @@ import type {ProductItemInterfaces} from '@/interfaces/productItemInterfaces'
 import type {ProductCartInterfaces} from '@/interfaces/productCartInterfaces'
 
 const cartStore = useCartStore()
-cartStore.loadFromStorage()
 
 interface CartProductWithDetails extends ProductCartInterfaces {
   product?: ProductItemInterfaces
