@@ -1,7 +1,5 @@
 import {useCartStore} from "@/stores/cartStore";
 
-const cartStore = useCartStore()
-
 /**
  * Calculate the sum of the product price multiplied by the count, with discount applied.
  * @param price
@@ -37,7 +35,7 @@ export const getSum = (price: number, count: number): number => {
 export const checkAndReturnCountIfProductExistsInCart = (
     productId: number
 ): number => {
-  const cartItem = cartStore.cartProducts.value.find(item => item.id === productId)
+  const cartItem = useCartStore().cartProducts.find(item => item.id === productId)
 
   if (cartItem) {
     return cartItem.count

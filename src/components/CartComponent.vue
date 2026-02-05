@@ -16,7 +16,7 @@ const cartProductsWithDetails = ref<CartProductWithDetails[]>([])
 
 const loadCartProducts = async () => {
   cartProductsWithDetails.value = await Promise.all(
-    cartStore.cartProducts.value.map(async (cartProduct) => {
+    cartStore.cartProducts.map(async (cartProduct) => {
       const product = await getProductById(cartProduct.id)
       return {
         ...cartProduct,
@@ -89,7 +89,7 @@ watch(() => cartStore.cartProducts, async () => {
   </div>
 
   <CartForm
-    :cart-products="cartStore.cartProducts.value"
+    :cart-products="cartStore.cartProducts"
   />
 
 </template>

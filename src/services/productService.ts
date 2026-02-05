@@ -14,7 +14,7 @@ export const loadProducts = async (): Promise<void> => {
   const hasStoredProducts = productStore.loadFromStorage()
 
   // If no products in storage, fetch from API
-  if (!hasStoredProducts || productStore.productItems.value.length === 0) {
+  if (!hasStoredProducts || productStore.productItems.length === 0) {
     try {
       const response = await axios.get<ProductItemInterfaces[]>(API_URL)
       productStore.setProducts([...response.data])
@@ -31,8 +31,10 @@ export const loadProducts = async (): Promise<void> => {
 export const getProductById = async (id: number): Promise<ProductItemInterfaces | undefined> => {
   const productStore = useProductStore()
 
+  productStore.loadFromStorage()
+
   // First, check if product exists in store
-  const existingProduct = productStore.productItems.value.find((product) => product.id === id)
+  const existingProduct = productStore.productItems.find((product) => product.id === id)
   if (existingProduct) {
     return existingProduct
   }
@@ -43,7 +45,7 @@ export const getProductById = async (id: number): Promise<ProductItemInterfaces 
     const product = response.data
 
     // Add to the store if it doesn't already exist
-    const alreadyExists = productStore.productItems.value.some((p) => p.id === product.id)
+    const alreadyExists = productStore.productItems.some((p) => p.id === product.id)
     if (!alreadyExists) {
       productStore.addProduct(product)
     }

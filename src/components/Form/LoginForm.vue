@@ -84,7 +84,7 @@ defineExpose({
 <template>
   <div>
     <button
-      v-if="!userStore.isAuthenticated()"
+      v-if="!userStore.isAuthenticated"
       class="button is-small is-link is-light"
       @click="openLoginModal"
     >
@@ -95,7 +95,7 @@ defineExpose({
       class="button is-small is-danger is-light"
       @click="handleLogout"
     >
-      Logout ({{ userStore.getUsername() }})
+      Logout ({{ userStore.getUsername }})
     </button>
 
     <!-- Login Modal -->

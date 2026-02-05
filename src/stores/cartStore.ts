@@ -1,79 +1,58 @@
-import { ref } from 'vue'
-import type { ProductCartInterfaces } from '@/interfaces/productCartInterfaces'
+import {defineStore} from 'pinia'
+import type {ProductCartInterfaces} from '@/interfaces/productCartInterfaces'
+import type {CartStateInterfaces} from "@/interfaces/cartStateInterfaces.ts";
 
 const STORAGE_KEY = 'cartProducts'
 
-const cartProducts = ref<ProductCartInterfaces[]>([])
-
-// Load cart from sessionStorage on initialization
-const loadFromStorage = () => {
-  try {
-    const stored = sessionStorage.getItem(STORAGE_KEY)
-    if (stored && cartProducts.value.length === 0) {
-      cartProducts.value = JSON.parse(stored)
-      return true
+export const useCartStore = defineStore('cart', {
+  state: (): CartStateInterfaces => ({
+    cartProducts: []
+  }),
+  getters: {
+    getTotalCount(state): number {
+      return state.cartProducts.reduce((total, item) => total + item.count, 0)
+    },
+    getTotalSum(state): number {
+      return state.cartProducts.reduce((total, item) => total + item.sum, 0)
     }
-  } catch (error) {
-    console.error('Failed to load cart from sessionStorage:', error)
+  },
+  actions: {
+    loadFromStorage() {
+      try {
+        const stored = sessionStorage.getItem(STORAGE_KEY)
+        if (stored !== null && this.cartProducts.length === 0) {
+          this.cartProducts = JSON.parse(stored)
+          return true
+        }
+      } catch (error) {
+        console.error('Failed to load cart from sessionStorage:', error)
+      }
+      return false
+    },
+    saveToStorage() {
+      try {
+        sessionStorage.setItem(STORAGE_KEY, JSON.stringify(this.cartProducts))
+      } catch (error) {
+        console.error('Failed to save cart to sessionStorage:', error)
+      }
+    },
+    addProductToCart(data: ProductCartInterfaces) {
+      const existing = this.cartProducts.find((item) => item.id === data.id)
+      if (!existing) {
+        this.cartProducts.push(data)
+      } else {
+        Object.assign(existing, data)
+      }
+      this.cartProducts = this.cartProducts.filter((item) => item.count > 0)
+      this.saveToStorage()
+    },
+    removeProductFromCart(id: number) {
+      this.cartProducts = this.cartProducts.filter((item) => item.id !== id)
+      this.saveToStorage()
+    },
+    clearCart() {
+      this.cartProducts = []
+      sessionStorage.removeItem(STORAGE_KEY)
+    }
   }
-  return false
-}
-
-// Save cart to sessionStorage
-const saveToStorage = () => {
-  try {
-    sessionStorage.setItem(STORAGE_KEY, JSON.stringify(cartProducts.value))
-  } catch (error) {
-    console.error('Failed to save cart to sessionStorage:', error)
-  }
-}
-
-// Add or update product in cart
-const addProductToCart = (data: ProductCartInterfaces) => {
-  const existing = cartProducts.value.find((item) => item.id === data.id)
-  if (!existing) {
-    cartProducts.value.push(data)
-  } else {
-    Object.assign(existing, data)
-  }
-
-  // Remove items with count 0
-  cartProducts.value = cartProducts.value.filter((item) => item.count > 0)
-  saveToStorage()
-}
-
-// Remove product from cart
-const removeProductFromCart = (id: number) => {
-  cartProducts.value = cartProducts.value.filter((item) => item.id !== id)
-  saveToStorage()
-}
-
-// Clear cart
-const clearCart = () => {
-  cartProducts.value = []
-  sessionStorage.removeItem(STORAGE_KEY)
-}
-
-// Get total count of items in cart
-const getTotalCount = () => {
-  return cartProducts.value.reduce((total, item) => total + item.count, 0)
-}
-
-// Get total sum of items in cart
-const getTotalSum = () => {
-  return cartProducts.value.reduce((total, item) => total + item.sum, 0)
-}
-
-export const useCartStore = () => {
-  loadFromStorage()
-
-  return {
-    cartProducts,
-    loadFromStorage,
-    addProductToCart,
-    removeProductFromCart,
-    clearCart,
-    getTotalCount,
-    getTotalSum
-  }
-}
+})
