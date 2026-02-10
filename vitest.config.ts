@@ -7,6 +7,7 @@ export default mergeConfig(
         test: {
             setupFiles: ['tests/globalSetup.ts'],
             environment: 'jsdom',
+            exclude: ['**/node_modules/**', '**/dist/**', '**/e2e/**', '**/*.e2e.spec.ts'],
             coverage: {
                 provider: 'v8',
                 reporter: ['text', 'html'],
