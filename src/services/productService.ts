@@ -58,5 +58,5 @@ export const getProductById = async (id: number): Promise<ProductItemInterfaces 
 }
 
 export const getProductImageUrl = (image: string) => {
-  return image.trim() !== '' ? image : '/images/96x96.png'
+  return image.trim() !== '' ? image.trim() : '/images/96x96.png'
 }
