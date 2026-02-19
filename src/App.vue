@@ -2,6 +2,7 @@
 import {RouterLink, RouterView} from 'vue-router'
 import LoginForm from "@/components/Form/LoginForm.vue";
 import {ref} from "vue";
+import ChatComponent from "@/components/ChatComponent.vue";
 
 const loginFormRef = ref<InstanceType<typeof LoginForm> | null>(null)
 
@@ -44,6 +45,7 @@ const handleLoginSuccess = () => {
   <footer class="footer">
     <div class="content has-text-centered">
       <p>Footer</p>
+      <ChatComponent />
     </div>
   </footer>
 </template>
