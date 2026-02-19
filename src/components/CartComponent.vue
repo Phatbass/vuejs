@@ -14,7 +14,7 @@ interface CartProductWithDetails extends ProductCartInterfaces {
 
 const cartProductsWithDetails = ref<CartProductWithDetails[]>([])
 
-const loadCartProducts = async () => {
+const loadCartProducts = async (): Promise<void> => {
   cartProductsWithDetails.value = await Promise.all(
     cartStore.cartProducts.map(async (cartProduct) => {
       const product = await getProductById(cartProduct.id)
@@ -26,17 +26,17 @@ const loadCartProducts = async () => {
   )
 }
 
-const getImageUrl = (image: string) => {
+const getImageUrl = (image: string): string => {
   return image.trim() !== '' ? image : '/images/96x96.png'
 }
 
-onMounted(async () => {
+onMounted(async (): Promise<void> => {
   await loadProducts()
   await loadCartProducts()
 })
 
 // Watch for changes in cart products
-watch(() => cartStore.cartProducts, async () => {
+watch(() => cartStore.cartProducts, async (): Promise<void> => {
   await loadCartProducts()
 }, {deep: true})
 </script>

@@ -15,19 +15,19 @@ const userStore = useUserStore()
 const user = computed(() => ({
   name: userStore.getUsername ?? 'Guest'
 }))
-const message = ref('')
+const message = ref<string>('')
 const state = reactive<{ messages: ChatMessage[] }>({messages: []})
-const isChatModalOpen = ref(false)
+const isChatModalOpen = ref<boolean>(false)
 
-async function updateMessages() {
+async function updateMessages(): Promise<void> {
   state.messages = await (await fetch(`http://${wsHost}/messages`)).json()
 }
 
-watch(data, (newMessage) => {
+watch(data, (newMessage): void => {
   if (newMessage) state.messages.push(JSON.parse(newMessage) as ChatMessage)
 })
 
-function postMessage() {
+function postMessage(): void {
   if (!message.value) return
   send(
     JSON.stringify({message: message.value, user: user.value, date: new Date().toLocaleTimeString()})
@@ -35,7 +35,7 @@ function postMessage() {
   message.value = ''
 }
 
-onMounted(async () => {
+onMounted(async (): Promise<void> => {
   await updateMessages()
 })
 </script>

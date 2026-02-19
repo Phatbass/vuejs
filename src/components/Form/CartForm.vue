@@ -14,24 +14,24 @@ const props = defineProps({
 })
 
 const userStore = useUserStore()
-const countries = ['Russia', 'Belarus', 'Kazakhstan']
+const countries: string[] = ['Russia', 'Belarus', 'Kazakhstan']
 
 // Cart form
-const username = ref('')
-const emailValue = ref('')
-const country = ref(countries[0])
-const termsAccepted = ref(false)
-const isSubmitting = ref(false)
-const submitError = ref('')
-const submitSuccess = ref(false)
+const username = ref<string>('')
+const emailValue = ref<string>('')
+const country = ref<string|undefined>(countries[0])
+const termsAccepted = ref<boolean>(false)
+const isSubmitting = ref<boolean>(false)
+const submitError = ref<string>('')
+const submitSuccess = ref<boolean>(false)
 
-onMounted(() => {
+onMounted((): void => {
   if (userStore.isAuthenticated) {
     username.value = userStore.getUsername || ''
   }
 })
 
-const mustBeAccepted = (value: boolean) => value
+const mustBeAccepted = (value: boolean): boolean => value
 
 const rules = {
   username: {required},
@@ -41,7 +41,7 @@ const rules = {
 
 const v$ = useVuelidate(rules, {username, emailValue, termsAccepted})
 
-const clearForm = () => {
+const clearForm = (): void => {
   username.value = ''
   emailValue.value = ''
   country.value = countries[0]
@@ -50,7 +50,7 @@ const clearForm = () => {
   submitSuccess.value = false
 }
 
-const handleSubmit = async () => {
+const handleSubmit = async (): Promise<void> => {
   submitError.value = ''
   submitSuccess.value = false
 
@@ -89,7 +89,7 @@ const handleSubmit = async () => {
   }
 }
 
-const handleCancel = () => {
+const handleCancel = (): void => {
   clearForm()
   submitError.value = ''
 }

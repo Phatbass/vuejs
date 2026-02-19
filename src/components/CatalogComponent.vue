@@ -14,27 +14,27 @@ productStore.loadFromStorage()
 const userStore = useUserStore()
 const discount = userStore.getDiscount
 
-const showModal = ref(false)
-const searchText = ref('')
-const priceFrom = ref('')
-const priceTo = ref('')
+const showModal = ref<boolean>(false)
+const searchText = ref<string>('')
+const priceFrom = ref<string>('')
+const priceTo = ref<string>('')
 const addProductFormRef = ref<InstanceType<typeof AddProductForm> | null>(null)
 
-onMounted(async () => {
+onMounted(async (): Promise<void> => {
   await loadProducts()
 })
 
-const priceFromNumber = computed(() => {
+const priceFromNumber = computed<number>(() => {
   const num = Number(priceFrom.value)
   return isNaN(num) ? 0 : num
 })
 
-const priceToNumber = computed(() => {
+const priceToNumber = computed<number>(() => {
   const num = Number(priceTo.value)
   return isNaN(num) ? 0 : num
 })
 
-const getProductItems = computed(() => {
+const getProductItems = computed<ProductItemInterfaces[]>(() => {
   let filtered = productStore.productItems
 
   // Filter by title
@@ -58,21 +58,21 @@ const getProductItems = computed(() => {
   return filtered
 })
 
-const showModalHandler = () => {
+const showModalHandler = (): void => {
   showModal.value = true
 }
 
-const closeModalHandler = () => {
+const closeModalHandler = (): void => {
   showModal.value = false
 }
 
-const addProductHandler = () => {
+const addProductHandler = (): void => {
   if (addProductFormRef.value) {
     addProductFormRef.value.submitFormHandler()
   }
 }
 
-const addProductFormSubmitHandler = (data: ProductItemInterfaces) => {
+const addProductFormSubmitHandler = (data: ProductItemInterfaces): void => {
   let id = 0;
 
   if (productStore.productItems.length) {
@@ -97,7 +97,7 @@ const addProductFormSubmitHandler = (data: ProductItemInterfaces) => {
   closeModalHandler()
 }
 
-const addProductFormCancelHandler = () => {
+const addProductFormCancelHandler = (): void => {
   closeModalHandler()
 }
 </script>

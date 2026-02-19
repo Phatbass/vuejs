@@ -4,11 +4,11 @@ import {useVuelidate} from '@vuelidate/core'
 import {required, numeric} from '@vuelidate/validators'
 import type {ProductItemInterfaces} from "@/interfaces/productItemInterfaces.ts";
 
-const title = ref('')
+const title = ref<string>('')
 const price = ref<number | string>('')
-const description = ref('')
-const category = ref('')
-const image = ref('')
+const description = ref<string>('')
+const category = ref<string>('')
+const image = ref<string>('')
 
 const rules = {
   title: {required},
@@ -24,7 +24,7 @@ const emit = defineEmits<{
   cancelForm: []
 }>()
 
-const clearForm = () => {
+const clearForm = (): void => {
   title.value = ''
   price.value = ''
   description.value = ''
@@ -33,7 +33,7 @@ const clearForm = () => {
   v$.value.$reset()
 }
 
-const submitFormHandler = async () => {
+const submitFormHandler = async (): Promise<void> => {
   const isFormValid = await v$.value.$validate()
 
   if (!isFormValid) {
@@ -55,7 +55,7 @@ const submitFormHandler = async () => {
   clearForm()
 }
 
-const cancelFormHandler = () => {
+const cancelFormHandler = (): void => {
   clearForm()
   emit('cancelForm')
 }
