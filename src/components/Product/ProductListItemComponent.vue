@@ -36,8 +36,8 @@ const props = defineProps({
   },
 })
 
-const count = ref(0)
-const showDiscountSum = ref(false)
+const count = ref<number>(0)
+const showDiscountSum = ref<boolean>(false)
 
 onMounted(() => {
   if (props.discount > 0) {

@@ -27,7 +27,7 @@ export const useUserStore = defineStore('user', {
     }
   },
   actions: {
-    loadFromStorage() {
+    loadFromStorage(): boolean {
       try {
         const stored = sessionStorage.getItem(STORAGE_KEY)
         if (stored !== null) {
@@ -39,7 +39,7 @@ export const useUserStore = defineStore('user', {
       }
       return false
     },
-    saveToStorage() {
+    saveToStorage(): void {
       try {
         if (this.currentUser) {
           sessionStorage.setItem(STORAGE_KEY, JSON.stringify(this.currentUser))
@@ -50,7 +50,7 @@ export const useUserStore = defineStore('user', {
         console.error('Failed to save user to sessionStorage:', error)
       }
     },
-    login(username: string, password: string): boolean {
+    login(username: string, password: string): boolean | undefined {
       const user = this.users.find(
         (u) => u.username === username && u.password === password
       )
@@ -61,7 +61,7 @@ export const useUserStore = defineStore('user', {
       }
       return false
     },
-    logout() {
+    logout(): void {
       this.currentUser = null
       sessionStorage.removeItem(STORAGE_KEY)
     }

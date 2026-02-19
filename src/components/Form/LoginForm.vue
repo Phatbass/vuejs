@@ -7,11 +7,11 @@ import {useUserStore} from '@/stores/userStore'
 const userStore = useUserStore()
 
 // Login form
-const showLoginModal = ref(false)
-const loginUsername = ref('')
-const loginPassword = ref('')
-const loginError = ref('')
-const isLoggingIn = ref(false)
+const showLoginModal = ref<boolean>(false)
+const loginUsername = ref<string>('')
+const loginPassword = ref<string>('')
+const loginError = ref<string>('')
+const isLoggingIn = ref<boolean>(false)
 
 // Login validation
 const loginRules = {
@@ -26,7 +26,7 @@ const emit = defineEmits<{
 }>()
 
 // Login handlers
-const openLoginModal = () => {
+const openLoginModal = (): void => {
   showLoginModal.value = true
   loginError.value = ''
   loginUsername.value = ''
@@ -34,7 +34,7 @@ const openLoginModal = () => {
   loginV$.value.$reset()
 }
 
-const closeLoginModal = () => {
+const closeLoginModal = (): void => {
   showLoginModal.value = false
   loginError.value = ''
   loginUsername.value = ''
@@ -42,7 +42,7 @@ const closeLoginModal = () => {
   loginV$.value.$reset()
 }
 
-const handleLogin = async () => {
+const handleLogin = async (): Promise<void> => {
   loginError.value = ''
 
   const isFormValid = await loginV$.value.$validate()
@@ -70,7 +70,7 @@ const handleLogin = async () => {
   }
 }
 
-const handleLogout = () => {
+const handleLogout = (): void => {
   userStore.logout()
   emit('loginSuccess')
 }

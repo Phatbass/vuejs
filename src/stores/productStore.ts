@@ -6,10 +6,10 @@ const STORAGE_KEY = 'productItems'
 
 export const useProductStore = defineStore('product', {
     state: (): ProductStateInterfaces => ({
-        productItems: []
+        productItems: <ProductItemInterfaces[]>[]
     }),
     actions: {
-        loadFromStorage() {
+        loadFromStorage(): boolean {
             try {
                 const stored = sessionStorage.getItem(STORAGE_KEY)
                 if (stored !== null && this.productItems.length === 0) {
@@ -21,18 +21,18 @@ export const useProductStore = defineStore('product', {
             }
             return false
         },
-        saveToStorage() {
+        saveToStorage(): void {
             try {
                 sessionStorage.setItem(STORAGE_KEY, JSON.stringify(this.productItems))
             } catch (error) {
                 console.error('Failed to save products to sessionStorage:', error)
             }
         },
-        setProducts(products: ProductItemInterfaces[]) {
+        setProducts(products: ProductItemInterfaces[]): void {
             this.productItems = products
             this.saveToStorage()
         },
-        addProduct(product: ProductItemInterfaces) {
+        addProduct(product: ProductItemInterfaces): void {
             this.productItems.push(product)
             this.saveToStorage()
         }

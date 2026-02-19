@@ -12,18 +12,18 @@ import type {ProductItemInterfaces} from '@/interfaces/productItemInterfaces'
 
 const route = useRoute()
 const router = useRouter()
-
 const product = ref<ProductItemInterfaces | undefined>(undefined)
-const loading = ref(true)
+const loading = ref<boolean>(true)
 const error = ref<string | null>(null)
-const count = ref(0)
+const count = ref<number>(0)
 
-const props = defineProps({
-  discount: {
-    type: Number,
-    default: 0
-  }
-})
+interface Props {
+  discount: number
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  discount: 0
+});
 
 onMounted(async () => {
   await loadProducts()
@@ -55,22 +55,22 @@ onMounted(async () => {
   }
 })
 
-const getSum = computed(() => {
+const getSum = computed<string>(() => {
   if (!product.value) return '0.00'
   return calculateSum(product.value.price, count.value).toFixed(2)
 })
 
-const getDiscountSum = computed(() => {
+const getDiscountSum = computed<string>(() => {
   if (!product.value) return '0.00'
   return calculateDiscountSum(product.value.price, count.value, props.discount).toFixed(2)
 })
 
-const incrementHandler = () => {
+const incrementHandler = (): void => {
   count.value++
   addToCart()
 }
 
-const decrementHandler = () => {
+const decrementHandler = (): void => {
   if (count.value === 0) {
     return
   }
@@ -78,7 +78,7 @@ const decrementHandler = () => {
   addToCart()
 }
 
-const addToCart = () => {
+const addToCart = (): void => {
   if (!product.value) {
     return
   }
